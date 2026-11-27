@@ -3,6 +3,7 @@
 `pnpm run build:local:android` builds a release APK on your machine — no EAS cloud build, no queue, no build credits. It is the fastest way to put a preview build on a phone.
 
 ```bash
+pnpm run apk                                          # preview APK, then open its folder (to copy it to a phone)
 pnpm run build:local:android                          # preview profile
 pnpm run build:local:install                          # …and adb install -r on the connected device
 pnpm run build:local:android -- --emulator            # add x86_64 so it runs on emulators

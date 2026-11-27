@@ -85,6 +85,7 @@
     "prebuild:dev": "cross-env EXPO_PUBLIC_APP_ENV=development STRICT_ENV_VALIDATION=1 expo prebuild --platform all",
     "prebuild:prev": "cross-env EXPO_PUBLIC_APP_ENV=preview STRICT_ENV_VALIDATION=1 expo prebuild --platform all",
     "prebuild:prod": "cross-env EXPO_PUBLIC_APP_ENV=production STRICT_ENV_VALIDATION=1 expo prebuild --platform all",
+    "apk": "pnpm run build:local:android -- --open",
     "build:local:android": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON script/build-local-android.ts",
     "build:local:install": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON script/build-local-android.ts --install",
     "docker:build": "docker compose run --rm android-build",

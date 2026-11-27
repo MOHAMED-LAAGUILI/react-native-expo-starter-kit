@@ -17,6 +17,7 @@
  *   pnpm run build:local:android -- --install            # then `adb install -r`
  *   pnpm run build:local:android -- --profile production --arch arm64-v8a
  *   pnpm run build:local:android -- --clean              # regenerate android/ from scratch
+ *   pnpm run apk                                         # preview APK, then show it in the file manager (--open)
  *
  * Output: dist/<name>-<version>-<profile>[-emulator]-<YYYYMMDD-HHmm>.apk
  *
@@ -36,6 +37,8 @@ type Options = {
   emulator: boolean
   install: boolean
   clean: boolean
+  /** Reveal the APK in the file manager when done. */
+  open: boolean
 }
 
 type Profile = {
@@ -60,7 +63,7 @@ function fail(message: string): never {
 }
 
 function parseArgs(argv: string[]): Options {
-  const opts: Options = { profile: 'preview', emulator: false, install: false, clean: false }
+  const opts: Options = { profile: 'preview', emulator: false, install: false, clean: false, open: false }
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
     if (arg === '--')
@@ -75,8 +78,10 @@ function parseArgs(argv: string[]): Options {
       opts.install = true
     else if (arg === '--clean')
       opts.clean = true
+    else if (arg === '--open')
+      opts.open = true
     else if (arg === '--help' || arg === '-h') {
-      console.log('Usage: build-local-android [--profile <name>] [--arch <abis>] [--emulator] [--install] [--clean]')
+      console.log('Usage: build-local-android [--profile <name>] [--arch <abis>] [--emulator] [--install] [--clean] [--open]')
       process.exit(0)
     }
     else {
@@ -203,7 +208,17 @@ function main(): void {
   fs.copyFileSync(built, target)
 
   const sizeMb = (fs.statSync(target).size / 1024 / 1024).toFixed(1)
-  console.log(`\n✔ ${path.relative(ROOT, target)} (${sizeMb} MB)`)
+  console.log(`\n✔ APK ready (${sizeMb} MB):\n  ${target}`)
+
+  if (opts.open) {
+    // Show the file in the OS file manager, so it can be dragged to a phone.
+    if (IS_WINDOWS)
+      spawn('explorer.exe', [`/select,${target}`])
+    else if (process.platform === 'darwin')
+      spawn('open', ['-R', target])
+    else
+      spawn('xdg-open', [outDir])
+  }
 
   if (opts.install) {
     const adb = path.join(sdk, 'platform-tools', IS_WINDOWS ? 'adb.exe' : 'adb')

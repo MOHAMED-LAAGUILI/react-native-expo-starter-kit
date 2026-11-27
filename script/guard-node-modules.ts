@@ -130,9 +130,18 @@ for (const p of expoRuns)
   problems.push(`this project's Expo is running (PID ${p.pid}): ${short(p.cmd)}`)
 
 // 3. Gradle. An active build must not be interrupted; idle daemons are fair game.
-const gradleBuilds = others.filter(p => isJava(p) && /GradleWrapperMain|org\.gradle\.launcher\.GradleMain/.test(p.cmd))
+//    The build client is the wrapper: older wrappers name `GradleWrapperMain`
+//    on the command line, newer `gradlew` scripts launch `-jar gradle-wrapper.jar`
+//    instead — match both, or a running build's daemon looks idle and is stopped.
+const gradleBuilds = others.filter(p => isJava(p) && /GradleWrapperMain|org\.gradle\.launcher\.GradleMain|gradle-wrapper\.jar/.test(p.cmd))
 for (const p of gradleBuilds)
   problems.push(`a Gradle build is running (PID ${p.pid}) — wait for it to finish`)
+
+// 4. This repo's local APK build: busy for its whole run (prebuild, Gradle,
+//    its retry) even between Gradle invocations.
+const apkBuilds = others.filter(p => isNode(p) && /build-local-android\.ts/.test(p.cmd))
+for (const p of apkBuilds)
+  problems.push(`a local APK build is running (PID ${p.pid}) — wait for it to finish`)
 
 if (problems.length > 0) {
   console.error('\n[install-guard] Refusing to modify node_modules while it is in use:\n')

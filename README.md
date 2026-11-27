@@ -109,7 +109,7 @@ pnpm run android:dev                             # every day after that
 | `pnpm dev` · `pnpm run android:dev` · `pnpm run ios:dev` · `pnpm run web` | Start Metro |
 | `pnpm run checks` | Lint, types, tests, i18n, doctor — runs on every commit |
 | `pnpm test` · `pnpm run e2e:android` | Unit/component tests · Maestro E2E |
-| `pnpm run build:local:android` | Preview APK on your machine, no EAS |
+| `pnpm run apk` | Preview APK on your machine, no EAS — prints the path and opens the folder |
 | `pnpm run build:prev:android` · `pnpm run build:prod:ios` | EAS cloud builds |
 | `pnpm run deps:check` · `pnpm run upgrade:expo` | Dependency health · scripted SDK upgrade |
 | `pnpm run perf:bundle` | What makes the bundle heavy, with lighter alternatives |
