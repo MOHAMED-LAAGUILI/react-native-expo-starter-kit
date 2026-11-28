@@ -66,7 +66,7 @@ Then it prints what's left for a human: read the release notes, rebuild the dev 
 |---|---|
 | `pnpm run docs:badges` | Regenerate the README badges from `package.json` (versions = installed packages; removed packages drop out) |
 | `pnpm run docs:check` | Fail if the badges are stale (CI, `checks`) |
-| `pnpm run demo:record` | Screen-record `.maestro/demo/tour.yaml` on the connected device → `docs/assets/demo.gif` + `demo.mp4`, and rewrite the README demo block. Needs Metro in E2E mode (`pnpm run e2e:metro`), Maestro and ffmpeg. `--platform ios` on macOS. |
+| `pnpm run demo:record` | Screen-record `.maestro/demo/tour.yaml` on the connected device and narrate it → `docs/assets/demo.gif` (silent) + `demo.mp4` (voice-over, music, soft subtitles) + `demo.<lang>.vtt`, and rewrite the README demo block. Needs Metro in E2E mode (`pnpm run e2e:metro`), Maestro, ffmpeg and [Piper](https://github.com/rhasspy/piper) (`pip install piper-tts`; voices download once to `dist/demo/voices`). Lines live in `.maestro/demo/narration.json` and start at the tour step labelled `scene:<id>`. Options: `--lang en|fr|none`, `--music generated|none|<file>|<url>` (URLs via yt-dlp, need `--music-credit`), `--intro <file|url> --intro-credit …`, `--offset <s>`, `--skip-record` (re-narrate the last recording), `--platform ios` on macOS. |
 
 ## Builds & releases
 

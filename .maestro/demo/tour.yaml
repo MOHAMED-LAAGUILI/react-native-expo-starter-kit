@@ -2,14 +2,19 @@
 # into the README demo. Not part of the E2E suite (not listed in config.yaml).
 # Screens: onboarding, login, home, Search / Graphs / Settings tabs, drawer, UI Components
 # Pacing: `waitForAnimationToEnd` + short swipes so every screen is readable in the GIF.
+# Narration: a step labelled `scene:<id>` starts the voice-over line with that
+# id in narration.json — keep the labels and the scene ids in sync.
 appId: ${APP_ID}
 tags:
   - demo
 ---
-- runFlow: ../subflows/launch.yaml
+- runFlow:
+    file: ../subflows/launch.yaml
+    label: scene:intro
 # Onboarding: show two steps, then skip to the end.
 - tapOn:
     id: onboarding-next
+    label: scene:onboarding
 - waitForAnimationToEnd
 - tapOn:
     id: onboarding-skip
@@ -19,11 +24,14 @@ tags:
     visible:
       id: login-email
     timeout: 15000
-- runFlow: ../subflows/demo-login.yaml
+- runFlow:
+    file: ../subflows/demo-login.yaml
+    label: scene:login
 # Home: scroll the component showcase.
 - swipe:
     direction: UP
     duration: 900
+    label: scene:home
 - waitForAnimationToEnd
 - swipe:
     direction: UP
@@ -33,15 +41,21 @@ tags:
     direction: DOWN
     duration: 600
 # Tabs.
-- tapOn: Graphs
+- tapOn:
+    text: Graphs
+    label: scene:graphs
 - waitForAnimationToEnd
 - swipe:
     direction: UP
     duration: 900
 - waitForAnimationToEnd
-- tapOn: Search
+- tapOn:
+    text: Search
+    label: scene:search
 - waitForAnimationToEnd
-- tapOn: Settings
+- tapOn:
+    text: Settings
+    label: scene:settings
 - waitForAnimationToEnd
 - swipe:
     direction: UP
@@ -50,15 +64,21 @@ tags:
 # Drawer → a drawer-only screen.
 - tapOn:
     id: drawer-toggle
+    label: scene:drawer
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: UI Components
     direction: DOWN
     timeout: 10000
-- tapOn: UI Components
+- tapOn:
+    text: UI Components
+    label: scene:ui-components
 - waitForAnimationToEnd
 - swipe:
     direction: UP
     duration: 900
 - waitForAnimationToEnd
+# Hold the last screen while the closing line finishes.
+- waitForAnimationToEnd:
+    timeout: 3000

@@ -144,6 +144,13 @@ function checkTools(): void {
   add('Watchman', Boolean(watchman), watchman ?? 'not found — Metro falls back to its native watcher (slower first start)', IS_WINDOWS ? '`choco install watchman`' : '`brew install watchman`', 'warn')
   const ffmpeg = version('ffmpeg', ['-version'])
   add('ffmpeg', Boolean(ffmpeg), ffmpeg ?? 'not found (only needed for `pnpm run demo:record`)', IS_WINDOWS ? '`winget install ffmpeg`' : '`brew install ffmpeg` / `apt install ffmpeg`', 'warn')
+  const python = version('python', ['--version'])
+  add('Python', Boolean(python), python ?? 'not found (only for the demo voice-over: Piper TTS)', 'Python 3.10–3.13 from python.org (3.14+ has no onnxruntime build yet for Piper)', 'warn')
+  // piper-tts has no --version; --help exits 0 when it is installed.
+  const piper = version(process.env.PIPER_BIN ?? 'piper', ['--help']) !== null ? 'installed' : null
+  add('Piper TTS', Boolean(piper), piper ?? 'not found (voice-over for `pnpm run demo:record`; `--lang none` skips it)', '`pip install piper-tts` (or set PIPER_BIN to a Piper binary)', 'warn')
+  const ytDlp = version('yt-dlp', ['--version'])
+  add('yt-dlp', Boolean(ytDlp), ytDlp ?? 'not found (only for `demo:record --music/--intro <url>`)', IS_WINDOWS ? '`winget install yt-dlp`' : '`brew install yt-dlp` / `pip install yt-dlp`', 'warn')
   const docker = version('docker')
   add('Docker', Boolean(docker), docker ?? 'not found (only needed for `pnpm run docker:*`)', 'Install Docker Desktop (Windows/macOS) or Docker Engine (Linux).', 'warn')
   const maestro = version('maestro')

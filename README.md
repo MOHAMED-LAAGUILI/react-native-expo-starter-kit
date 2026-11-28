@@ -84,8 +84,9 @@ A production-ready Expo starter: file-based navigation, a themed UI kit, auth, i
 | **Android** | Android Studio · JDK 17 · SDK Platform 37 · Build-Tools 37 · NDK 27.1 | targets API 36, min API 24 · Windows: CMake 3.30+ for long paths |
 | **iOS** | Xcode supported by Expo SDK 58 · CocoaPods | deployment target iOS 16.4 |
 | **Hardware** | 16 GB RAM, ~25 GB free disk | a cold native build takes 15–30 min |
+| **Python** | 3.10–3.13 | for the demo voice-over ([Piper](https://github.com/rhasspy/piper): `pip install piper-tts`); 3.14+ has no onnxruntime build yet — keep a 3.13 alongside (`py -3.13 -m pip install piper-tts`) |
 | Recommended | [Watchman](https://facebook.github.io/watchman/) | faster file watching |
-| Optional | [Maestro](https://docs.maestro.dev) · [ffmpeg](https://ffmpeg.org) · [Docker](https://www.docker.com) | E2E tests · demo recording · containerised builds/emulator |
+| Optional | [Maestro](https://docs.maestro.dev) · [ffmpeg](https://ffmpeg.org) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [Docker](https://www.docker.com) | E2E tests · demo recording · demo music/intro from a URL · containerised builds/emulator |
 
 `pnpm run setup:check` checks all of this and tells you how to fix what's missing.
 

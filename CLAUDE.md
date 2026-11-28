@@ -122,7 +122,7 @@ Production-ready Expo + React Native starter with file-based routing, Tailwind v
 | `pnpm run lint:fix`                       | Run ESLint with auto-fix on all source files
 | `pnpm run test:node` / `test:rn`          | One Jest project only
 | `pnpm run docs:badges` / `docs:check`     | Regenerate README badges from package.json / fail if stale
-| `pnpm run demo:record`                    | Record the app tour (Maestro + screen recording) → docs/assets/demo.gif + README
+| `pnpm run demo:record`                    | Record the narrated app tour: Maestro + screen recording, Piper voice-over (`.maestro/demo/narration.json`, `--lang en|fr|none`), music bed (`--music generated|<file>|<url>` via yt-dlp, URLs need `--music-credit`), optional `--intro`; ffmpeg → docs/assets/demo.gif (silent) + demo.mp4 (voice, subtitles) + README
 | `pnpm run docker:build` / `docker:emulator` / `docker:down` | Build the APK in Docker / run it in a containerised emulator (docs/DOCKER.md)
 | `pnpm run release` / `release:dry`        | release-it: checks → bump → badges → commit → tag → push → GitHub release
 | `pnpm run type:check`                     | Type-check the app, `script/` (Node types) and `__tests__/` (Jest types) — three tsc passes

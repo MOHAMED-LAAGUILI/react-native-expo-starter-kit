@@ -1,0 +1,76 @@
+{
+  "$comment": "Voice-over for the README tour (pnpm run demo:record). Each scene's line starts when the tour flow reaches the step labelled `scene:<id>` in tour.yaml. Keep lines short: one must finish before the next scene starts, or the run reports it as late. Voices are Piper models from huggingface.co/rhasspy/piper-voices — ljspeech (public-domain data) and siwis (CC BY 4.0); check a voice's MODEL_CARD before switching. lengthScale per language is Piper's speaking rate (below 1 = faster).",
+  "voices": {
+    "en": "en_US-ljspeech-high",
+    "fr": "fr_FR-siwis-medium"
+  },
+  "lengthScale": {
+    "en": 1,
+    "fr": 0.9
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "text": {
+        "en": "Meet the Expo starter kit: SDK fifty-eight and TypeScript.",
+        "fr": "Le kit Expo : SDK cinquante-huit et TypeScript."
+      }
+    },
+    {
+      "id": "onboarding",
+      "text": {
+        "en": "A short onboarding greets new users.",
+        "fr": "Un court tutoriel accueille les nouveaux utilisateurs."
+      }
+    },
+    {
+      "id": "login",
+      "text": {
+        "en": "Sign in, or try demo mode. Tokens stay in secure storage.",
+        "fr": "Connexion, ou mode démo. Jetons chiffrés."
+      }
+    },
+    {
+      "id": "home",
+      "text": {
+        "en": "Home showcases cards, forms, media and charts, all themed with Tailwind.",
+        "fr": "L'accueil : cartes, formulaires, médias et graphiques."
+      }
+    },
+    {
+      "id": "graphs",
+      "text": {
+        "en": "Seventeen chart types, from lines to heatmaps.",
+        "fr": "Dix-sept types de graphiques, des courbes aux cartes de chaleur."
+      }
+    },
+    {
+      "id": "search",
+      "text": {
+        "en": "Search uses TanStack Query, debounced and cached.",
+        "fr": "La recherche utilise TanStack Query, avec cache."
+      }
+    },
+    {
+      "id": "settings",
+      "text": {
+        "en": "Settings: dark mode, colours and language.",
+        "fr": "Réglages : thème, couleurs, langue."
+      }
+    },
+    {
+      "id": "drawer",
+      "text": {
+        "en": "The drawer opens every other screen.",
+        "fr": "Le menu ouvre les autres écrans."
+      }
+    },
+    {
+      "id": "ui-components",
+      "text": {
+        "en": "Clone it, rename it, and ship your app.",
+        "fr": "Clonez-le, renommez-le, et publiez votre application."
+      }
+    }
+  ]
+}

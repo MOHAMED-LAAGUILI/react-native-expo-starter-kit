@@ -8,7 +8,8 @@ End-to-end flows that drive the real app on an emulator / simulator. Unit and co
 ├── smoke/                 # boots at all? run first when triaging
 ├── auth/                  # login validation, demo login + persisted session
 ├── navigation/            # drawer → drawer-only route (SDK 58 route registration)
-├── demo/tour.yaml         # app tour recorded by `pnpm run demo:record` (not in the E2E suite)
+├── demo/tour.yaml         # app tour recorded by `pnpm run demo:record` (not in the E2E suite); `label: scene:<id>` steps time the voice-over
+├── demo/narration.json    # the voice-over line per scene (EN/FR) and the Piper voice per language
 ├── subflows/              # called from flows, never run on their own
 │   ├── launch.yaml        # clearState → open dev build on Metro → onboarding visible
 │   ├── open-dev-build.yaml
