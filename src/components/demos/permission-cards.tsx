@@ -6,6 +6,7 @@ import { Badge, Button, Image, Text } from '@/components/ui';
 import { usePermissionsStatus } from '@/hooks/use-permissions-status';
 import { loadExpoImagePicker, loadExpoLocation, loadExpoMediaLibrary, loadExpoNotifications } from '@/utils/permission-utils';
 import { isWeb } from '@/utils/platform';
+import { restartApp } from '@/utils/restart-app';
 
 type PermissionsController = ReturnType<typeof usePermissionsStatus>;
 
@@ -235,7 +236,10 @@ function PermissionCards() {
       <NotificationCard permissions={permissions} />
       <CameraCard permissions={permissions} />
       <LocationCard permissions={permissions} />
-      <Button title="Refresh" onPress={permissions.refresh} size="sm" />
+      <View className="flex-row gap-2">
+        <Button title="Refresh" onPress={permissions.refresh} size="sm" variant="outline" className="flex-1" />
+        <Button title="Restart app" onPress={() => void restartApp()} size="sm" className="flex-1" testID="permissions-restart" />
+      </View>
 
     </View>
   );

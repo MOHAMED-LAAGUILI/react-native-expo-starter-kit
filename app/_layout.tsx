@@ -18,6 +18,7 @@ import { ToastContainer } from 'react-native-toast-message-ts';
 
 import { Loading } from '@/components/common/loading';
 import { AppProviders } from '@/components/layout/app-providers';
+import { NavigationBarBackdrop } from '@/components/layout/navigation-bar-backdrop';
 import { Text } from '@/components/ui';
 import { setupI18n } from '@/i18n';
 import {
@@ -100,6 +101,7 @@ export default function RootLayout() {
     <AppProviders>
       <StatusBar animated style="auto" />
       <Stack screenOptions={{ headerShown: false }} />
+      <NavigationBarBackdrop />
       <ToastContainer />
       <PortalHost />
     </AppProviders>

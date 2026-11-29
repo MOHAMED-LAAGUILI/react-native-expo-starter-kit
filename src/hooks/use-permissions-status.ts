@@ -59,8 +59,10 @@ async function statusOf(label: PermissionLabel, ask: boolean): Promise<Permissio
     const api = await PERMISSION_APIS[label]();
     return toStatus(await (ask ? api.request() : api.get()));
   }
-  catch {
-    return RESULTS.UNAVAILABLE; // module unavailable on this platform (e.g. web)
+  catch (error) {
+    // Module unavailable on this platform (e.g. web) — or a real failure, so say which.
+    console.warn(`[permissions] ${label} check failed:`, error);
+    return RESULTS.UNAVAILABLE;
   }
 }
 
