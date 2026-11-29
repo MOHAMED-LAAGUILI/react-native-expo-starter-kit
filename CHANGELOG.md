@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.2.0](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/compare/v6.1.0...v6.2.0) (2026-11-29)
+
+* document restartApp and the nav-bar backdrop; ignore NOTES.md ([fec6707](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/fec6707b74b6dd6516609b7e9fb6a0ccee24f50f))
+
+### Features
+
+* **build:** add pnpm run apk shortcut; stop the guard killing running builds ([43728b2](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/43728b2ac7693ae2066aeab470d72039ad6c70da))
+* **demo:** narrated app tour — Piper voice-over, ffmpeg music bed, yt-dlp sources, subtitles ([76f772c](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/76f772cdf2e6033d3235c39958df802b4b2ca15b))
+
+### Bug fixes
+
+* restore app restart button, opaque strip behind Android nav bar ([a4bc595](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/a4bc5957584bc58a23fa680a2dd8c32a7a770059))
+
 ## [6.1.0](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/compare/v6.0.1...v6.1.0) (2026-11-27)
 
 ### Features
