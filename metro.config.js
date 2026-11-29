@@ -84,9 +84,14 @@ if (!config.resolver.useWatchman && process.platform === 'win32') {
 // ── Tree shaking (production only, opt-in) ───────────────────────────────────
 // Expo's tree shaking (experimental in SDK 58) drops unused exports in
 // production bundles — e.g. the ~1,600 icons of lucide-react-native the app
-// never imports. Enabled per build with EXPO_UNSTABLE_TREE_SHAKING=1 (set in
-// the eas.json release profiles); it needs ESM import/export preserved, which
-// experimentalImportSupport does. Dev builds are never affected.
+// never imports. Enabled per build with EXPO_UNSTABLE_TREE_SHAKING=1; it needs
+// ESM import/export preserved, which experimentalImportSupport does. Dev
+// builds are never affected.
+// OFF in every eas.json profile: it drops side-effect imports some packages
+// rely on — culori (Uniwind's runtime colour parser) loses its colour-space
+// registrations, so on device every alpha / theme colour rendered wrong
+// (solid badges, invisible primary buttons). Only re-enable after checking a
+// preview build on a real device.
 if (process.env.EXPO_UNSTABLE_TREE_SHAKING === '1') {
   const getTransformOptions = config.transformer.getTransformOptions;
   config.transformer.getTransformOptions = async (...args) => {

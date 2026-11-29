@@ -60,7 +60,7 @@ The full command table is in § Commands below.
 - The dev-server scripts (`dev`, `android`, `ios`, `web`, `e2e:metro`, `dev:atlas`) set `EXPO_NO_DEPENDENCY_VALIDATION=1`: `expo start`'s "update available" banner ignores pnpm's 7-day `minimumReleaseAge`, so it nagged about versions that cannot be installed yet. Version drift is still caught by `pnpm run deps:check` (also weekly in CI) and `pnpm run deps:fix`, which waits for the release-age window.
 - `.easignore` **replaces** `.gitignore` for EAS uploads — keep every `.gitignore` pattern in it too.
 - Upgrading: [docs/UPGRADING.md](docs/UPGRADING.md).
-- Tree shaking (`EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` + `EXPO_UNSTABLE_TREE_SHAKING=1`) is on for the `preview` profile only — it cuts the Android bundle ~29%; QA a preview build before adding it to `production`.
+- Tree shaking (`EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` + `EXPO_UNSTABLE_TREE_SHAKING=1`) is **off in every profile**. It cut the Android bundle ~29%, but on a real device it broke the app's colours: it drops culori's colour-space registrations (side-effect imports), so Uniwind's runtime colour parsing failed — alpha/theme colours rendered solid or not at all. The emulator QA missed it. Only re-enable after checking a preview build on a real phone.
 - iOS permission prompts live in `app.config.ts` (`IOS_PURPOSE_STRINGS`, EN + FR) — never in plugin options, which override them with generic text. Add a privacy-manifest reason when a new dependency uses a required-reason API.
 
 ## When to read what

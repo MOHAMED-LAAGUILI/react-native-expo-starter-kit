@@ -37,7 +37,7 @@ Biggest owners before tree shaking: `lucide-react-native` 1.2 MB (the whole icon
 
 ### Tree shaking
 
-Expo's tree shaking is experimental in SDK 58 and turned on per profile with `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` + `EXPO_UNSTABLE_TREE_SHAKING=1` (`metro.config.js` adds `experimentalImportSupport` when they are set). It is enabled for the **`preview`** profile (EAS and `build:local:android`) so QA exercises it first; add the two variables to `production` once a preview build has been through the [QA checklist](MOBILE_QA_CHECKLIST.md). Measure locally: `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 EXPO_UNSTABLE_TREE_SHAKING=1 pnpm run perf:bundle`.
+Expo's tree shaking is experimental in SDK 58 and turned on per profile with `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` + `EXPO_UNSTABLE_TREE_SHAKING=1` (`metro.config.js` adds `experimentalImportSupport` when they are set). It is **off in every profile**. It was on for `preview`, and QA on a real phone (v6.2.0) found it breaks the app: it drops culori's colour-space registrations — side-effect imports Uniwind's runtime colour parser needs — so every alpha or theme colour computed on the device rendered solid or not at all (grey blocks instead of badges, primary buttons with no fill). The tree-shaken bundle has 1 `useMode` call instead of 33. Emulator QA missed it because the dev client can't load a tree-shaken bundle. Only re-enable after a preview build passes the [QA checklist](MOBILE_QA_CHECKLIST.md) on a real device. Measure the size it would save: `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 EXPO_UNSTABLE_TREE_SHAKING=1 pnpm run perf:bundle`.
 
 ## Where this starter's weight is, and what to do about it
 
