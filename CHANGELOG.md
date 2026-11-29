@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.2.1](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/compare/v6.2.0...v6.2.1) (2026-11-29)
+
+* **skills:** add ponytail from skills.sh ([fb68679](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/fb686798d808f5dddce519d19027bd31220fe9e2))
+* **skills:** add the obra/superpowers skill pack ([a86542d](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/a86542d19b0333a08d6991d1e2d06880691e6a4e))
+
+### Bug fixes
+
+* **build:** turn off experimental tree shaking — it broke colours on device ([d503f70](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/d503f7079f386479f222ecea1ab53236e1bfb34a))
+* **theme:** use hex accent palettes so primary colours render on Android ([5d0a862](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/5d0a862d3a48e6e32aff56a1f7467ef83720d56e))
+
 ## [6.2.0](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/compare/v6.1.0...v6.2.0) (2026-11-29)
 
 * document restartApp and the nav-bar backdrop; ignore NOTES.md ([fec6707](https://github.com/MOHAMED-LAAGUILI/react-native-expo-starter-kit/commit/fec6707b74b6dd6516609b7e9fb6a0ccee24f50f))
