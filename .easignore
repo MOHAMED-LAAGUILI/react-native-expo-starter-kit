@@ -43,6 +43,7 @@ maestro-out/
 .eslintcache
 expo-env.d.ts
 skills-lock.json
+NOTES.md
 
 # ── Dependencies & generated output ─────────────────────────────────────────
 node_modules/
