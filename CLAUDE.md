@@ -492,7 +492,7 @@ src/style/global.css  — Tailwind v4 entry + CSS vars (oklch light/dark, @varia
 - CSS variables in `src/style/global.css` (oklch colors, `@variant light` / `@variant dark`)
 - `ThemeProvider` syncs Zustand `themeStore.mode` → `Uniwind.setTheme()` + React Navigation theme
 - Modes: `light`, `dark`, `system` (follows `Appearance`)
-- **Accent Colors**: 7 palettes (blue, purple, green, orange, red, teal, pink) defined in `src/config/color-palettes.ts`; `themeStore.primaryColor` persisted via `StorageService`
+- **Accent Colors**: 7 palettes (blue, purple, green, orange, red, teal, pink) defined in `src/config/color-palettes.ts`; `themeStore.primaryColor` persisted via `StorageService`. Palette values **must be hex** — they are injected at runtime and skip Uniwind's build-time conversion, and React Native can't read `oklch()` (on real Android devices every `bg-primary`/`text-primary` rendered as no colour). `global.css` may keep oklch: it is converted at build time. Guarded by `__tests__/config/color-palettes.test.ts`.
 - `ThemeProvider` calls `Uniwind.updateCSSVariables(theme, vars)` on boot + palette change to inject palette-specific CSS vars
 - All screens use CSS variables (`bg-primary`, `text-primary`, `bg-primary/10`, etc.) instead of hardcoded colors — changing accent color propagates instantly
 - Persisted via `StorageService` (expo-secure-store)
